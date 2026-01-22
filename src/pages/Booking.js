@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { bookTicket } from "../components/booking";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { getPassengers } from "../components/passenger";
+import { getUser } from "../components/auth"
 
 
 export default function Booking() {
   const { state } = useLocation();
   const navigate = useNavigate();
+  const currentUser = getUser()
 
   const [passenger, setPassenger] = useState({
     name: "",
@@ -16,9 +18,9 @@ export default function Booking() {
   });
   const masterPassengers = getPassengers();
 
-
 const handleBook = () => {
   const ticket = bookTicket({
+    email: currentUser.email,
     train: state.train,
     trainName: state.train.name,
     passenger,
@@ -29,7 +31,13 @@ const handleBook = () => {
 
 
   return (
-    <div className="p-6 max-w-md mx-auto">
+    <div className="p-6 max-w-md mx-auto border-2 rounded-xl mt-4">
+      <Link
+        to="/search"
+        className="font-semibold bg-blue-500 rounded-md h-8 w-32 flex justify-center items-center mb-5"
+      >
+        Back to Search
+      </Link>
       <h2 className="text-xl font-bold mb-4">Booking - {state.train.name}</h2>
       <select
         className="w-full border p-2 mb-3"
@@ -107,7 +115,7 @@ const handleBook = () => {
 
       <button
         onClick={handleBook}
-        className="bg-green-600 text-white px-4 py-2 rounded w-full"
+        className="bg-green-600 text-white px-4 py-2 rounded w-full hover:bg-green-800"
       >
         Proceed to Payment
       </button>

@@ -51,7 +51,7 @@ export default function Search() {
         )}
       </div>
 
-      <div className="p-6 max-w-xl mx-auto">
+      <div className="p-6 max-w-[800px] mx-auto">
         <h1 className="text-2xl font-bold mb-4 text-center">Search Trains</h1>
 
         <div className="flex gap-2 mb-4">
@@ -73,21 +73,21 @@ export default function Search() {
 
           <button
             onClick={handleSearch}
-            className="bg-green-600 text-white px-4 rounded"
+            className="bg-green-600 text-white px-4 rounded hover:bg-green-800"
           >
             Search
           </button>
         </div>
 
         {results.map((t, i) => (
-          <div key={i} className="border p-3 rounded mb-2">
-            <h3 className="font-semibold">{t.name}</h3>
-            <p>
+          <div key={i} className="border p-3 rounded mb-2 w-full">
+            <h3 className="font-bold text-3xl">{t.name}</h3>
+            <p className=" font-semibold text-lg">
               {t.source} → {t.destination}
             </p>
-            <div className="mt-2 text-sm">
+            <div className="mt-2 text-md flex">
               {["SL", "3A", "2A"].map((cls) => (
-                <div key={cls}>
+                <div key={cls} className="m-4">
                   <b>{cls}</b> : General ({getAvailability(t, cls, "General")})
                   | Tatkal ({getAvailability(t, cls, "Tatkal")})
                 </div>
@@ -96,7 +96,7 @@ export default function Search() {
 
             <button
               onClick={() => navigate("/booking", { state: { train: t } })}
-              className="mt-2 bg-blue-500 text-white px-3 py-1 rounded"
+              className="mt-2 bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-700"
             >
               Book
             </button>
